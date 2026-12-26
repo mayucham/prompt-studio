@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#292438">
+  <title>PROMPT STUDIO｜Character Prompt Generator</title>
+  <meta name="description" content="選ぶだけで理想のキャラクター用プロンプトを作れる無料ツール。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./"><span class="brand-mark">✦</span><span>PROMPT <b>STUDIO</b><small>CHARACTER PROMPT GENERATOR</small></span></a>
+    <span class="header-note">CREATE YOUR OWN CHARACTER</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">YOUR IDEA, YOUR CHARACTER</p>
+      <h1>理想のキャラクターを、<br><em>選ぶだけ。</em></h1>
+      <p class="hero-copy">髪型・顔立ち・ファッション・世界観を自由に組み合わせて、<br class="desktop">画像生成AIで使えるプロンプトを作ろう。</p>
+    </section>
+
+    <section class="type-grid" aria-label="キャラクタータイプ">
+      <button class="type-card active girl" data-type="girl">
+        <span class="type-icon">♡</span><span class="type-en">GIRL</span><strong>女の子専用</strong><small>可愛い・華やか・ドーリー</small>
+      </button>
+      <button class="type-card neutral" data-type="neutral">
+        <span class="type-icon">◇</span><span class="type-en">NEUTRAL</span><strong>中性的専用</strong><small>ジェンダーレス・透明感</small>
+      </button>
+      <button class="type-card boy" data-type="boy">
+        <span class="type-icon">♠</span><span class="type-en">BOY</span><strong>男の子専用</strong><small>男性的・クール・ワイルド</small>
+      </button>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / BUILD YOUR CHARACTER</p><h2 id="form-title">GIRL <span>女の子専用</span></h2></div>
+        <button id="randomBtn" class="ghost-btn" type="button">✧ ランダム</button>
+      </div>
+
+      <div class="toolbar">
+        <label class="field"><span>出力先</span><select id="output">
+          <option value="chatgpt">ChatGPT用</option>
+          <option value="nijimj">NijiJourney / Midjourney用</option>
+        </select></label>
+        <label class="field"><span>頭身・スタイル</span><select id="proportion">
+          <option>通常頭身・全身</option><option>通常頭身・バストアップ</option><option>チビキャラ・SD</option><option>デフォルメ・ミニキャラ</option>
+        </select></label>
+      </div>
+
+      <div id="fields" class="field-grid"></div>
+
+      <div class="section-heading output-heading">
+        <div><p class="eyebrow">02 / YOUR PROMPT</p><h2>生成されたプロンプト</h2></div>
+        <button id="resetBtn" class="ghost-btn" type="button">↺ リセット</button>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-label"><span>POSITIVE PROMPT</span><button class="copy-btn" data-copy="positive" type="button">コピー</button></div>
+        <textarea id="positive" rows="7" spellcheck="false" aria-label="ポジティブプロンプト"></textarea>
+      </div>
+      <div class="prompt-box negative-box">
+        <div class="prompt-label"><span>NEGATIVE PROMPT</span><button class="copy-btn" data-copy="negative" type="button">コピー</button></div>
+        <textarea id="negative" rows="5" spellcheck="false" aria-label="ネガティブプロンプト"></textarea>
+      </div>
+      <div class="bottom-actions">
+        <button id="copyAllBtn" class="primary-btn" type="button">✦ 2つまとめてコピー</button>
+        <span id="notice" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+    <p class="footnote">PROMPT STUDIO · Character creation made simple</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
